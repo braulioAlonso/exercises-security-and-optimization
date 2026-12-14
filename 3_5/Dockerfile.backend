@@ -8,14 +8,14 @@ WORKDIR /usr/src/app
 
 RUN useradd -m userbackend
 
+COPY code/example-backend/ .
+
 RUN chown userbackend .
-
-USER userbackend
-
-COPY Auditorias/exercises-docker-basics/1_12 .
 
 RUN go build -o server .
 
 EXPOSE 8080
+
+USER userbackend
 
 CMD ["./server"]
