@@ -1,0 +1,21 @@
+# use here COPY 1_13 .
+FROM golang:1.27
+
+ENV REQUEST_ORIGIN=http://localhost:5001
+ENV PORT=8080 
+
+WORKDIR /usr/src/app
+
+RUN useradd -m userbackend
+
+RUN chown userbackend .
+
+USER userbackend
+
+COPY Auditorias/exercises-docker-basics/1_12 .
+
+RUN go build -o server .
+
+EXPOSE 8080
+
+CMD ["./server"]
