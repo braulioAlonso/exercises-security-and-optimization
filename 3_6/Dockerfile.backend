@@ -11,7 +11,7 @@ COPY code/example-backend/ .
 RUN useradd -m userbackend && \
         chown userbackend . && \
         go build -o server . && \
-        rm -rf /usr/src/app/cache
+        rm -rf cache common controller go.mod go.sum pgconnection router
 
 EXPOSE 8080
 

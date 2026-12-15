@@ -13,9 +13,11 @@ RUN apt-get update && \
     apt install -y nodejs && \ 
     useradd -m userfrontend && \ 
     chown userfrontend . && \
-    npm install && \ 
+    npm install && \    
     npm run build && \
     npm install -g serve && \
+    apt-get purge -y --auto-remove curl && \
+    rm -rf /var/lib/apt/lists/* && \
     rm -rf /app/src
 
 USER userfrontend
