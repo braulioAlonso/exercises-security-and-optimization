@@ -1,5 +1,5 @@
 # use here COPY 1_13 .
-FROM golang:1.27
+FROM golang:tip-alpine3.25
 
 ENV REQUEST_ORIGIN=http://localhost:5001
 ENV PORT=8080 
