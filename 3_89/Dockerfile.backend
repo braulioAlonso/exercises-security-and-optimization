@@ -1,0 +1,28 @@
+FROM golang:1.24-alpine AS build-stage
+
+WORKDIR /app
+
+COPY code/example-backend/ .
+
+RUN adduser -D userbackend && \
+        chown userbackend .
+
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /app/server app.go
+
+FROM scratch
+
+ENV REQUEST_ORIGIN=http://localhost:5001
+ENV PORT=8080
+
+WORKDIR /app
+
+COPY --from=build-stage /etc/passwd /etc/passwd
+COPY --from=build-stage /etc/group /etc/group
+COPY --from=build-stage /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=build-stage /app/server /server
+
+USER userbackend
+
+EXPOSE 8080
+
+ENTRYPOINT ["/server"]
