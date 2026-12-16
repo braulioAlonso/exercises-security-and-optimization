@@ -6,8 +6,11 @@ WORKDIR /app
 
 COPY code/example-frontend/ .
 
-RUN adduser -D userfrontend && \ 
-    chown userfrontend .
+RUN npm install -g serve && \
+    adduser -D userfrontend && \ 
+    chown userfrontend . && \
+    npm install && \
+    npm run build
 
 USER userfrontend
 
