@@ -8,9 +8,7 @@ WORKDIR /app
 COPY code/example-frontend/ .
 
 RUN useradd -m userfrontend && \ 
-    chown userfrontend . && \
-    rm -rf /var/lib/apt/lists/* && \
-    rm -rf /app/src
+    chown userfrontend .
 
 USER userfrontend
 
