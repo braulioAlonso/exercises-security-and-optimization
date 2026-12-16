@@ -1,5 +1,5 @@
 # use here COPY 1_13 .
-FROM golang:tip-alpine3.25
+FROM golang:1.24-alpine
 
 ENV REQUEST_ORIGIN=http://localhost:5001
 ENV PORT=8080 
@@ -8,7 +8,7 @@ WORKDIR /usr/src/app
 
 COPY code/example-backend/ .
 
-RUN useradd -m userbackend && \
+RUN adduser -D userbackend && \
         chown userbackend . && \
         go build -o server . && \
         rm -rf cache common controller go.mod go.sum pgconnection router
