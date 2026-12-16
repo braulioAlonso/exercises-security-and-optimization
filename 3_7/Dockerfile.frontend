@@ -9,10 +9,6 @@ COPY code/example-frontend/ .
 
 RUN useradd -m userfrontend && \ 
     chown userfrontend . && \
-    npm install && \    
-    npm run build && \
-    npm install -g serve && \
-    apt-get purge -y --auto-remove curl && \
     rm -rf /var/lib/apt/lists/* && \
     rm -rf /app/src
 
