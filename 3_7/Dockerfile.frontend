@@ -1,0 +1,25 @@
+FROM node:16.12.0-alpine3.14
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
+
+WORKDIR /app
+
+COPY code/example-frontend/ .
+
+RUN apt-get update && \
+    apt-get install -y curl && \
+    useradd -m userfrontend && \ 
+    chown userfrontend . && \
+    npm install && \    
+    npm run build && \
+    npm install -g serve && \
+    apt-get purge -y --auto-remove curl && \
+    rm -rf /var/lib/apt/lists/* && \
+    rm -rf /app/src
+
+USER userfrontend
+
+EXPOSE 5001
+
+CMD ["serve", "-s", "-l", "5001", "build"]

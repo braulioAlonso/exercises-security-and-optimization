@@ -1,0 +1,20 @@
+# use here COPY 1_13 .
+FROM golang:1.27
+
+ENV REQUEST_ORIGIN=http://localhost:5001
+ENV PORT=8080 
+
+WORKDIR /usr/src/app
+
+COPY code/example-backend/ .
+
+RUN useradd -m userbackend && \
+        chown userbackend . && \
+        go build -o server . && \
+        rm -rf cache common controller go.mod go.sum pgconnection router
+
+EXPOSE 8080
+
+USER userbackend
+
+CMD ["./server"]
