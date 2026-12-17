@@ -4,22 +4,20 @@ WORKDIR /src
 
 COPY code/example-backend/ ./
 
-RUN adduser -D userbackend && \
-        chown userbackend .
-
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-w -s" -o /server .    
 
 FROM scratch
-
-ENV REQUEST_ORIGIN=http://localhost:5001
-ENV PORT=8080
-
-WORKDIR /app
 
 COPY --from=build-stage /etc/passwd /etc/passwd
 COPY --from=build-stage /etc/group /etc/group
 COPY --from=build-stage /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=build-stage /server /server
+
+ENV REQUEST_ORIGIN=http://localhost:5001
+ENV PORT=8080
+
+RUN adduser -D userbackend && \
+        chown userbackend .
 
 USER userbackend
 
