@@ -8,6 +8,8 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-w -s" -o /server .
 
 FROM scratch
 
+COPY --from=build-stage /server /server
+
 ENV REQUEST_ORIGIN=http://localhost:5001
 ENV PORT=8080
 
